@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { AppShell } from "@/components/AppShell";
@@ -6,6 +7,12 @@ import { LanguageProvider } from "@/providers/LanguageProvider";
 import { ProgressProvider } from "@/providers/ProgressProvider";
 
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
   applicationName: "Học nghề · 자격증 학습",
@@ -26,12 +33,12 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#ffffff",
+  themeColor: "#f7f9fc",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="vi">
+    <html lang="vi" className={inter.variable}>
       <body>
         <LanguageProvider>
           <ProgressProvider>
